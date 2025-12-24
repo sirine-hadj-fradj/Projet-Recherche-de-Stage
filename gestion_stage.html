@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Offres de Stage</title>
+    <style>
+        body, html{
+            overflow-y: auto;
+        }
+       body {
+            font-family: 'Arial', sans-serif;
+            background-color: #e0f7fa; /* Bleu doux */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            position: relative;
+        }
+        body {
+    font-family: 'Arial', sans-serif;
+    background-color: #e0f7fa; /* Couleur de fond de base */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+    position: relative;
+    overflow: hidden; /* Empêche le débordement */
+}
+body::before {
+    content: "SahelStagePro";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.1); /* Texte très transparent */
+    animation: textFade 6s ease-in-out infinite; /* Animation sur le texte */
+    z-index: 1;
+}
+        @keyframes textFade {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+h2 { 
+    text-align: center; 
+    margin-bottom: 50px; 
+    color: #255b7a; /* Bleu vif */    
+    font-size: 3em; 
+}
+.form-container input, .form-container textarea { 
+    width: 100%; 
+    padding: 10px; 
+    margin: 10px 0; 
+    border: 1px solid #1a1818; 
+    border-radius: 5px; 
+}
+.form-container button { 
+    padding: 10px 20px; 
+    background-color: #4CAF50; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+.form-container button:hover { 
+    background-color: #45a049; 
+}
+        .container { width: 100%;
+            max-width: 500px;
+            background: rgba(255, 251, 236, 0.15); /* Fond transparent */
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px 60px;
+            transition: box-shadow 0.3s ease-in-out;
+            z-index: 2; /* Au-dessus du texte */
+            position: relative;
+        }
+        .form-container h4 {
+    color: #bc2e58;
+}
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        input, select {
+            width: 105%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #1e1c1c;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border 0.3s ease-in-out;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Gestion des Offres de Stage</h2>
+        <div class="actions-container" id="actionsContainer">
+            <button onclick="showForm('ajouter')">Ajouter une Offre</button>
+            <button onclick="showForm('modifier')">Modifier une Offre</button>
+            <button onclick="showForm('supprimer')">Supprimer une Offre</button>
+            
+            <!-- Formulaires -->
+            <div id="ajouterForm" class="form-container" style="display:none;">
+                <h4>Ajouter une Offre de Stage</h4>
+                <form action="ajouter.php" method="POST">
+                <input type="number" name="offerIdToAjouter" id="offerIdToAjouter" placeholder="ID de l'offre" required>
+        <input type="text" id="nomEntreprise" name="nomEntreprise" placeholder="Entrez le nom de votre entreprise" required>
+
+                <input type="text" name="newTitle" id="newTitle" placeholder="Titre de l'offre" required>
+
+                    <!-- Sélection du secteur d'activité -->
+                    <select id="secteurActivite" name="secteurActivite" required>
+                        <option value="">Sélectionnez le secteur d'activité</option>
+                        <option value="Informatique">Informatique</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="Industrie">Industrie</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+            
+                    <!-- Champ à afficher si "Autre" est sélectionné -->
+                    <div id="autreSecteurContainer" class="hidden">
+                        <input type="text" id="autreSecteur" name="autreSecteur" placeholder="Entrez votre secteur d'activité">
+                    </div>
+            
+                    <!-- Sélection de la ville -->
+                    <select id="ville" name="ville">
+                        <option value=""> Selectionnez la ville</option>
+                        <option value="Mahdia">Mahdia</option>
+                        <option value="Monastir">Monastir</option>
+                        <option value="Sousse">Sousse</option>
+                    </select>
+            
+                <textarea name="newDescription" id="newDescription" placeholder="Description" required></textarea>
+                <input type="date" name="newPubDate" id="newPubDate" required>
+                <input type="date" name="newDeadline" id="newDeadline" required>
+                <button onclick="addOffer()">Ajouter</button>
+            </form>
+            </div>
+
+            <div id="modifierForm" class="form-container" style="display:none;">
+                <h4>Modifier une Offre de Stage</h4>
+                <form action="modifier.php" method="POST">
+                <input type="number" name="id" id="offerIdToModify" placeholder="ID de l'offre à modifier" required>
+                <input type="text" name="editTitle" id="editTitle" placeholder="Nouveau titre" required>
+                <textarea name="editDescription" id="editDescription" placeholder="Nouvelle description" required></textarea>
+                <input type="date" name="editPubDate" id="editPubDate" required>
+                <input type="date" name="editDeadline" id="editDeadline" required>
+                <button onclick="modifyOffer()">Modifier</button>
+            </form>
+            </div>
+
+            <div id="supprimerForm" class="form-container" style="display:none;">
+                <h4>Supprimer une Offre de Stage</h4>
+                <form action="supprimer.php" method="POST">
+                <input type="number" name="offerIdToDelete" id="offerIdToDelete" placeholder="ID de l'offre à supprimer" required>
+                <button onclick="deleteOffer()">Supprimer</button>
+            </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Références des éléments
+        const secteurActivite = document.getElementById('secteurActivite');
+        const autreSecteurContainer = document.getElementById('autreSecteurContainer');
+
+        // Gestion du changement de secteur d'activité
+        secteurActivite.addEventListener('change', () => {
+            if (secteurActivite.value === "Autre") {
+                autreSecteurContainer.classList.remove('hidden'); // Affiche le champ
+            } else {
+                autreSecteurContainer.classList.add('hidden'); // Masque le champ
+            }
+        });
+
+        let userRole = null; // Pour stocker le rôle de l'utilisateur (étudiant/entreprise)
+
+        // Fonction de gestion du login
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            // Vous pouvez ajouter ici une vérification avec une base de données
+            if (username && password && userRole) {
+                document.getElementById("loginForm").style.display = "none";
+                document.getElementById("actionsContainer").style.display = "block";
+            } else {
+                alert("Veuillez remplir tous les champs et sélectionner un rôle.");
+            }
+        }
+
+        // Sélectionner le rôle (étudiant ou entreprise)
+        function selectRole(role) {
+            userRole = role;
+            alert(`Rôle sélectionné : ${role}`);
+        }
+
+        // Afficher le formulaire correspondant en fonction de l'action (ajouter, modifier, supprimer)
+        function showForm(formType) {
+            // Masquer tous les formulaires
+            document.getElementById("ajouterForm").style.display = "none";
+            document.getElementById("modifierForm").style.display = "none";
+            document.getElementById("supprimerForm").style.display = "none";
+
+            // Afficher le formulaire sélectionné
+            document.getElementById(`${formType}Form`).style.display = "block";
+        }
+        // Ajouter une offre
+        function addOffer() {
+            const title = document.getElementById("newTitle").value;
+            const description = document.getElementById("newDescription").value;
+            const pubDate = document.getElementById("newPubDate").value;
+            const deadline = document.getElementById("newDeadline").value;
+            alert(`Offre ajoutée : ${title}, ${description}, ${pubDate}, ${deadline}`);
+            // Vous pouvez ajouter ici la logique pour enregistrer cette offre dans la base de données
+        }
+        // Modifier une offre
+        function modifyOffer() {
+            const offerId = document.getElementById("offerIdToModify").value;
+            const title = document.getElementById("editTitle").value;
+            const description = document.getElementById("editDescription").value;
+            const pubDate = document.getElementById("editPubDate").value;
+            const deadline = document.getElementById("editDeadline").value;
+            alert(`Offre modifiée : ID ${offerId}, ${title}, ${description}, ${pubDate}, ${deadline}`);
+            // Ajoutez ici la logique de modification de l'offre dans la base de données
+        }
+
+        // Supprimer une offre
+        function deleteOffer() {
+            const offerId = document.getElementById("offerIdToDelete").value;
+            alert(`Offre supprimée : ID ${offerId}`);
+            // Ajoutez ici la logique pour supprimer l'offre dans la base de données
+        }
+    </script>
+</body>
+</html>

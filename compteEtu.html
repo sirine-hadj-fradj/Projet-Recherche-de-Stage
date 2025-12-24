@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création d'un Compte Étudiant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html {
+            overflow-y: auto;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #e0f7fa;;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        body::before {
+    content: "SahelStagePro";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.1); /* Texte très transparent */
+    animation: textFade 6s ease-in-out infinite; /* Animation sur le texte */
+    z-index: 1;
+}
+        @keyframes textFade {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+        form {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 251, 236, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+            z-index: 2;
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #255b7a;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            border: 1px solid #0277bd;
+            outline: none;
+            box-shadow: 0 0 5px rgba(2, 119, 189, 0.3);
+        }
+
+        input[type="submit"] {
+            background: #525d64;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            padding: 12px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+
+        input[type="submit"]:hover {
+            background: #01579b;
+            transform: scale(1.05);
+        }
+
+        /* Error Messages */
+        .error {
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            color: red;
+        }
+
+    </style>
+</head>
+<body>
+
+    <form id="signupForm" action="etudiant.php" method="post">
+        <h2>Créer un Compte Étudiant</h2>
+
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" placeholder="Entrez votre nom" required>
+        <div class="error" id="nomError"></div>
+
+        <label for="prenom">Prénom :</label>
+        <input type="text" id="prenom" name="prenom" placeholder="Entrez votre prénom" required>
+        <div class="error" id="prenomError"></div>
+
+        <label for="cin">CIN :</label>
+        <input type="text" id="cin" name="cin" placeholder="Entrez votre CIN" required>
+        <div class="error" id="cinError"></div>
+
+        <label for="email">Email :</label>
+        <input type="email" id="email" name="email" placeholder="Entrez votre email" required>
+        <div class="error" id="emailError"></div>
+
+        <label for="telephone">Téléphone :</label>
+        <input type="tel" id="telephone" name="telephone" placeholder="Entrez votre numéro de téléphone" required>
+        <div class="error" id="telephoneError"></div>
+
+        <label for="ville">Ville :</label>
+        <select id="ville" name="ville" required>
+            <option value="">Sélectionnez votre ville</option>
+            <option value="Mahdia">Mahdia</option>
+            <option value="Monastir">Monastir</option>
+            <option value="Sousse">Sousse</option>
+        </select>
+        <div class="error" id="villeError"></div>
+
+        <label for="password">Mot de passe :</label>
+        <input type="password" id="password" name="password" placeholder="Entrez votre mot de passe" required>
+        <div class="error" id="passwordError"></div>
+
+        <label for="confirm_password">Confirmez le mot de passe :</label>
+        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirmez votre mot de passe" required>
+        <div class="error" id="confirmPasswordError"></div>
+
+        <input type="submit" value="Créer un compte">
+    </form>
+
+    <script>
+        const form = document.getElementById('signupForm');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm_password');
+        const cin = document.getElementById('cin');
+        const telephone = document.getElementById('telephone');
+        const ville = document.getElementById('ville');
+        const nom = document.getElementById('nom');
+        const prenom = document.getElementById('prenom');
+        const email = document.getElementById('email');
+
+        form.addEventListener('submit', function(event) {
+            let valid = true;
+
+            // Réinitialiser les erreurs
+            document.querySelectorAll('.error').forEach(function(element) {
+                element.textContent = '';
+            });
+
+            // Vérification du CIN (8 chiffres)
+            const cinValue = cin.value;
+            const cinPattern = /^\d{8}$/;
+            if (!cinPattern.test(cinValue)) {
+                const cinError = document.getElementById('cinError');
+                cinError.textContent = "Le CIN doit contenir 8 chiffres.";
+                valid = false;
+            }
+
+            // Validation du téléphone
+const telephoneValue = telephone.value;
+const nonNumericPattern = /[^0-9]/; // Tout ce qui n'est pas un chiffre
+const phoneLength = 8; // Nombre de chiffres attendu pour le téléphone
+
+// Vérifie d'abord si le numéro contient des caractères non numériques
+if (nonNumericPattern.test(telephoneValue)) {
+    telephoneError.textContent = "Veuillez entrer uniquement des chiffres.";
+    telephoneError.style.color = "red";
+    valid = false;
+} 
+// Puis vérifie la longueur du téléphone si le premier test est validé
+else if (telephoneValue.length !== phoneLength) {
+    telephoneError.textContent = "Le numéro de téléphone doit contenir exactement 8 chiffres.";
+    telephoneError.style.color = "red";
+    valid = false;
+} else {
+    telephoneError.textContent = ""; // Efface l'erreur si tout est bon
+}
+
+
+            // Vérification de la ville
+            if (!ville.value) {
+                const villeError = document.getElementById('villeError');
+                villeError.textContent = "Veuillez sélectionner une ville.";
+                valid = false;
+            }
+
+            // Vérification du mot de passe
+            const passwordValue = password.value;
+            const passwordPattern = /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/;
+            if (!passwordPattern.test(passwordValue)) {
+                const passwordError = document.getElementById('passwordError');
+                passwordError.textContent = "Le mot de passe doit contenir au moins 8 caractères, une majuscule et un chiffre.";
+                valid = false;
+            }
+
+            // Vérification de la confirmation du mot de passe
+            if (passwordValue !== confirmPassword.value) {
+                const confirmPasswordError = document.getElementById('confirmPasswordError');
+                confirmPasswordError.textContent = "Les mots de passe ne correspondent pas.";
+                valid = false;
+            }
+
+            // Vérification du nom
+            if (!nom.value) {
+                const nomError = document.getElementById('nomError');
+                nomError.textContent = "Le nom est requis.";
+                valid = false;
+            }
+
+            // Vérification du prénom
+            if (!prenom.value) {
+                const prenomError = document.getElementById('prenomError');
+                prenomError.textContent = "Le prénom est requis.";
+                valid = false;
+            }
+
+            // Vérification de l'email
+            const emailValue = email.value;
+            const emailPattern = /^[^@]+@[^@]+\.[a-zA-Z]{2,6}$/;
+            if (!emailPattern.test(emailValue)) {
+                const emailError = document.getElementById('emailError');
+                emailError.textContent = "L'email doit être valide.";
+                valid = false;
+            }
+
+            // Si le formulaire n'est pas valide, empêcher la soumission
+            if (!valid) {
+                event.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>

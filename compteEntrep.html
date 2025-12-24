@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création d'un Compte Entreprise</title>
+    <style>
+
+        /* Styles globaux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html{
+            overflow-y: auto;
+        }
+        body {
+    font-family: 'Arial', sans-serif;
+    background-color: #e0f7fa; /* Couleur de fond de base */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+    position: relative;
+    overflow: hidden; /* Empêche le débordement */
+}
+body::before {
+    content: "SahelStagePro";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.1); /* Texte très transparent */
+    animation: textFade 6s ease-in-out infinite; /* Animation sur le texte */
+    z-index: 1;
+}
+        @keyframes textFade {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+        /* Form Container */
+        form {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 251, 236, 0.1); /* Fond transparent */
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+            transition: box-shadow 0.3s ease-in-out;
+            z-index: 2; /* Au-dessus du texte */
+            position: relative;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #255b7a; /* Bleu vif */
+        }
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border 0.3s ease-in-out;
+        }
+        input:focus, select:focus {
+            border: 1px solid #0277bd;
+            outline: none;
+            box-shadow: 0 0 5px rgba(2, 119, 189, 0.3);
+        }
+        /* Submit Button */
+        input[type="submit"] {
+            background: #525d64;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            padding: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out, transform 0.2s ease;
+            display: block; /* Centrer le bouton */
+            filter: drop-shadow(0 0 10px #aea986);
+            margin: 0 auto;
+        }
+        input[type="submit"]:hover {
+            background: #01579b;
+            transform: scale(1.05);
+        }
+        .hidden {
+            display: none;
+        }
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+         /* Responsive Design */
+         @media (max-width: 600px) {
+            form {
+                padding: 20px 25px; }
+            input {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            input[type="submit"] {
+                font-size: 15px;
+            }
+        }
+        
+    </style>
+
+</head>
+<body>
+    <form id="signupForm" action="entreprise.php" method="post">
+        <h2>Créer un Compte Entreprise</h2>
+
+        <label for="nomEntreprise">Nom de l'entreprise :</label>
+        <input type="text" id="nomEntreprise" name="nomEntreprise" placeholder="Entrez le nom de votre entreprise" required>
+
+        <label for="emailEntreprise">Email de l'entreprise :</label>
+        <input type="email" id="emailEntreprise" name="emailEntreprise" placeholder="Entrez l'email de l'entreprise" required>
+        <div class="error" id="emailError"></div>
+
+        <label for="telephoneEntreprise">Téléphone :</label>
+        <input type="tel" id="telephoneEntreprise" name="telephoneEntreprise" placeholder="Entrez le numéro de téléphone" required>
+        <div class="error" id="telephoneError"></div>
+
+        <label for="adresseEntreprise">Adresse :</label>
+        <input type="text" id="adresseEntreprise" name="adresseEntreprise" placeholder="Entrez l'adresse de l'entreprise" required>
+
+        <label for="secteurActivite">Secteur d'activité :</label>
+        <select id="secteurActivite" name="secteurActivite" required>
+            <option value="">Sélectionnez le secteur d'activité</option>
+            <option value="Informatique">Informatique</option>
+            <option value="Finance">Finance</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Industrie">Industrie</option>
+            <option value="Autre">Autre</option>
+        </select>
+
+        <div id="autreSecteurContainer" class="hidden">
+            <label for="autreSecteur">Autre secteur :</label>
+            <input type="text" id="autreSecteur" name="autreSecteur" placeholder="Entrez votre secteur d'activité">
+        </div>
+
+        <label for="password">Mot de passe :</label>
+        <input type="password" id="password" name="password" placeholder="Entrez votre mot de passe" required>
+        <div class="error" id="passwordError"></div>
+
+        <label for="confirm_password">Confirmez le mot de passe :</label>
+        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirmez votre mot de passe" required>
+        <div class="error" id="confirmPasswordError"></div>
+
+        <input type="submit" value="Créer un compte">
+    </form>
+    
+    <script>
+        const secteurActivite = document.getElementById('secteurActivite');
+        const autreSecteurContainer = document.getElementById('autreSecteurContainer');
+        const autreSecteur = document.getElementById('autreSecteur');
+        const form = document.getElementById('signupForm');
+        const telephone = document.getElementById('telephoneEntreprise');
+        const telephoneError = document.getElementById('telephoneError');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm_password');
+        const passwordError = document.getElementById('passwordError');
+        const confirmPasswordError = document.getElementById('confirmPasswordError');
+
+        // Montrer ou cacher le champ "Autre secteur"
+        secteurActivite.addEventListener('change', function() {
+            if (secteurActivite.value === "Autre") {
+                autreSecteurContainer.classList.remove('hidden');
+                autreSecteur.setAttribute('required', 'true');
+            } else {
+                autreSecteurContainer.classList.add('hidden');
+                autreSecteur.removeAttribute('required');
+            }
+        });
+        // Validation au moment de la soumission
+        form.addEventListener('submit', function(event) {
+            let valid = true;
+
+            // Validation du téléphone
+const telephoneValue = telephone.value;
+const nonNumericPattern = /[^0-9]/; // Tout ce qui n'est pas un chiffre
+const phoneLength = 8; // Nombre de chiffres attendu pour le téléphone
+
+// Vérifie d'abord si le numéro contient des caractères non numériques
+if (nonNumericPattern.test(telephoneValue)) {
+    telephoneError.textContent = "Veuillez entrer uniquement des chiffres.";
+    telephoneError.style.color = "red";
+    valid = false;
+} 
+// Puis vérifie la longueur du téléphone si le premier test est validé
+else if (telephoneValue.length !== phoneLength) {
+    telephoneError.textContent = "Le numéro de téléphone doit contenir exactement 8 chiffres.";
+    telephoneError.style.color = "red";
+    valid = false;
+} else {
+    telephoneError.textContent = ""; // Efface l'erreur si tout est bon
+}
+
+            // Vérification des critères du mot de passe
+            const passwordValue = password.value;
+            const passwordPattern = /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/;
+            if (!passwordPattern.test(passwordValue)) {
+                passwordError.textContent = "Le mot de passe doit contenir au moins 8 caractères, une lettre majuscule et un chiffre.";
+                valid = false;
+            } else {
+                passwordError.textContent = "";
+            }
+            // Vérification de la confirmation du mot de passe
+            if (password.value !== confirmPassword.value) {
+                confirmPasswordError.textContent = "Les mots de passe ne correspondent pas.";
+                valid = false;
+            } else {
+                confirmPasswordError.textContent = "";
+            }
+            // Empêcher la soumission si le formulaire n'est pas valide
+            if (!valid) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

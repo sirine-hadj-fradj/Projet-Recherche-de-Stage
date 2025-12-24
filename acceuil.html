@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Bar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styleA.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="entreprise.php" class="active">Accueil</a>
+            <div class="menu">
+                <a href="offre.php">Offres de Stage</a>
+                <a href="listeEntrep.php">Entreprises</a>
+                <a href="#contact">Contact</a>
+                <a href="#">Créer un Compte</a>
+                <!-- Lien de connexion modifié pour ouvrir le modal -->
+                <a href="javascript:void(0);" id="loginBtn">Se Connecter</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section Hero avec image et boutons -->
+        <section class="hero">
+            <img src="images/fond.webp" alt="Image Hero">
+            <div class="hero-buttons">
+                <button onclick="window.location.href='compteEtu.html'">Créer un Compte Étudiant</button>
+                <button onclick="window.location.href='compteEntrep.html'">Créer un Compte Entreprise</button>
+            </div>
+        </section>
+
+        <section class="image-container">
+            <img src="images/monastir.png" alt="Monastir">
+            <img src="images/sousse.jpg" alt="Sousse">
+        </section>
+
+        <!-- Modal (Fenêtre pop-up) -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+        <form id="loginForm" action="BACKlogin.php" onsubmit="handleLogin(event)">
+            <h2>Connexion</h2>
+                <input type="text" id="username" placeholder="Nom d'utilisateur" required><br>
+            <input type="password"  id="password"  placeholder="Mot de passe"  required><br>
+                <!-- Sélection par radio buttons pour choisir le rôle -->
+                <div class="role-selector">
+                    <label>
+                        <input type="radio" id="etudiant" name="role" value="etudiant">
+                        Étudiant
+                    </label><br>
+                    <label>
+                        <input type="radio" id="entreprise" name="role" value="entreprise">
+                        Entreprise
+                    </label>
+                </div>
+    
+                <input type="submit" value="Se connecter" class="btn">
+            </form>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="contact-info">
+            <p>&copy; 2024 SahélStagePro. Tous droits réservés.</p>
+            <p>Contactez-nous: info@example.com</p>
+            <p>+1 234 567 890</p>
+        </div>
+        <div class="social-icons">
+            <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="icon linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Récupérer les éléments nécessaires
+        let modal = document.getElementById("loginModal");
+        let btn = document.getElementById("loginBtn");
+        let span = document.getElementsByClassName("close")[0];
+
+        // Ouvrir le modal lorsque l'on clique sur "Se Connecter"
+        btn.onclick = function() {
+            modal.style.display = "block";
+        }
+
+        // Fermer le modal lorsque l'utilisateur clique sur la croix
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Fermer le modal si l'utilisateur clique en dehors du modal
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+        let selectedRole = null;  // Variable pour stocker le rôle sélectionné
+
+        // Fonction de gestion du login
+        function handleLogin(event) {
+            event.preventDefault();  // Empêche le rechargement de la page
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            // Vérifie si un rôle est sélectionné
+            if (username && password) {
+                // Vérifie quel rôle a été sélectionné
+                if (document.getElementById("etudiant").checked) {
+                    selectedRole = 'etudiant';
+                } else if (document.getElementById("entreprise").checked) {
+                    selectedRole = 'entreprise';
+                }
+
+                // Si un rôle est sélectionné, redirige
+                if (selectedRole) {
+                    if (selectedRole === 'etudiant') {
+                        window.location.href = "recherche.php";  // Page pour l'étudiant
+                    } else {
+                        window.location.href = "gestion_stage.html";  // Page pour l'entreprise
+                    }
+                } else {
+                    alert("Veuillez sélectionner un rôle.");
+                }
+            } else {
+                alert("Veuillez remplir tous les champs.");
+            }
+        }
+    </script>
+</body>
+</html>
